@@ -38,6 +38,7 @@ host: <%= ENV["MYSQL_HOST"] || "127.0.0.1" %>
 
 >in in config/poirot.yml changed enabled to false.
 
+
 development:
   <<: *default_settings
   enabled: false
