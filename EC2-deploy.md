@@ -10,7 +10,7 @@ ssh -i "anthony-cdx-dev.pem" ec2-user@54.236.83.163
 build EC2  SERVER
 
  1  pwd
-    2  sudo yum update -y
+    2  sudo yum update -y \n
     3  sudo yum install -y docker
     4  sudo service docker start
     5  sudo usermod -a -G docker ec2-user
