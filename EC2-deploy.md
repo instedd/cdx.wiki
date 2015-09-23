@@ -167,9 +167,13 @@ web:
 
 
 sudo docker exec -ti cdx_web_1 /bin/bash
+
 rake db:migrate
+
     2  bundle exec rake db:setup
+
     3  bundle exec rake db:test:prepare
+
 
 <exit> to leave shell
 
