@@ -181,3 +181,11 @@ rake db:migrate
 >docker-compose stop
 
 >docker-compose up -d
+
+
+>attach my mysql in docker
+docker exec -it cdx_db_1 bash
+
+- mysql –password             #password is blank or root
+use cdp;
+
