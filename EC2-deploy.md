@@ -22,12 +22,12 @@ build EC2  SERVER
 
     7  sudo docker info
 
-    8  sudo usermod -a -G docker ec2-user
+#http://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html#install_docker
+exit 
 
-    9  docker info
+ssh back in   
 
-
-   12  pwd
+   12  cd ~
 
    13  mkdir apps
 
@@ -35,7 +35,7 @@ build EC2  SERVER
 
    16  sudo yum install git
 
-   17  git clone https://github.com/instedd/cdx.git
+   17  git clone https://github.com/instedd/cdx.git   [git clone https://github.com/finddx/cdx.git -b feature/admin-panel]
 
 
    21  sudo yum groupinstall "Development Tools"
@@ -47,9 +47,9 @@ build EC2  SERVER
    24  sudo docker images
 
 
-   60  chmod -R 777 /usr/local/bin
+   60  sudo chmod -R 777 /usr/local/bin
 
-   61  docker-compose 
+   
 
 https://docs.docker.com/compose/install/
    62  curl -L https://github.com/docker/compose/releases/download/1.4.1/docker-compose -`uname -s`-`uname -m` > /usr/local/bin/docker-compose
@@ -60,19 +60,18 @@ https://docs.docker.com/compose/install/
 
    65  docker-compose up -d
 
-   66  pwd
 
-   67  ls
-
-   68  cd cdx
 
    70  docker images
 
-   71  docker-compose up -d
+   
 
 
 
 Make sure your docker-compose.yml contains this, note "80:80"
+
+to make changes:
+>docker-compose stop
 
 -cat docker-compose.yml
 web:
@@ -87,13 +86,19 @@ web:
     - "80:80"
 
 
+-make sure docker-dev.env has:
+ELASTICSEARCH_URL=elasticsearch:9200
+
+docker-compose build
+docker-compose up -d
+
 sudo docker exec -ti cdx_web_1 /bin/bash
 
-rake db:migrate
 
     2  bundle exec rake db:setup
+rake db:migrate
 
-    3  bundle exec rake db:test:prepare
+    
 
 
 <exit> to leave shell
@@ -104,9 +109,9 @@ rake db:migrate
 >docker-compose up -d
 
 
->attach my mysql in docker
+>attach mysql in docker
 docker exec -it cdx_db_1 bash
 
-- mysql –password             #password is blank or root
+- mysql –-password             #password is root
 use cdp;
 
