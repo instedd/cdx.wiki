@@ -42,10 +42,80 @@ But to generate multi test results then use this syntax below, the {..} will be 
 }
 
 
+
+>For the Fio device
+
+sample data:
+
+<DiagnosticTests>
+  <DiagnosticTest id="12345678901234567890">
+    <Patient>
+      <Id>1234567890</Id>
+      <Name>Jane Doe</Name>
+      <Gender>Female</Gender>
+      <Age>25</Age>
+      <AgeUnit>years</AgeUnit>
+      <PregnancyStatus>Not Pregnant</PregnancyStatus>
+    </Patient>
+    <SampleId>0987654321</SampleId>
+    <Facility>Rural Clinic ABC</Facility>
+    <TestDate>2015-05-18T12:34:56+05:00</TestDate>
+    <Test type="RDT">
+      <Code value="SD_MALPFPV_02_02" displayValue="SD Malaria P.f and P.v" />
+      <Control qualitative="Valid" value="45.67" />
+      <Assay code="HRPII" codingScheme="Fio" displayValue="P.f">
+        <Result qualitative="Positive" value="23.45" />
+      </Assay>
+      <Assay code="pLDH" codingScheme="Fio" displayValue="P.v">
+        <Result qualitative="Negative" value="0.0" />
+      </Assay>
+    </Test>
+  </DiagnosticTest>
+</DiagnosticTests>
+
+
+use this:
+<DiagnosticTests>
+  <DiagnosticTest id="{general_id}">
+    <Patient>
+      <Id>{general_id}</Id>
+      <Name>{system_user}</Name>
+      <Gender>{gender_long}</Gender>
+      <Age>{age}</Age>
+      <AgeUnit>years</AgeUnit>
+      <PregnancyStatus>Not Pregnant</PregnancyStatus>
+    </Patient>
+    <SampleId>{sample_id}</SampleId>
+    <Facility>Rural Clinic {city}</Facility>
+    <TestDate>{start_datetime}</TestDate>
+    <Test type="RDT">
+      <Code value="SD_MALPFPV_02_02" displayValue="SD Malaria P.f and P.v" />
+      <Control qualitative="Valid" value="{decimal}" />
+      <Assay code="HRPII" codingScheme="Fio" displayValue="P.f">
+        <Result qualitative="Positive" value="{decimal}" />
+      </Assay>
+      <Assay code="pLDH" codingScheme="Fio" displayValue="P.v">
+        <Result qualitative="Negative" value="0.0" />
+      </Assay>
+    </Test>
+  </DiagnosticTest>
+</DiagnosticTests>
+
+
+
+----------
 The current supported replace tags are <the goal is to make them as generic as possible to reduce the number of tags>:
 {result}
 {sample_id}
+{general_id}
 {system_user}
 {end_datetime}, {start_datetime}
 {event_id}
 {test_type}
+{city}
+{gender}
+{gender_long}
+{race}
+{ethnicity}
+{age}
+{decimal}
