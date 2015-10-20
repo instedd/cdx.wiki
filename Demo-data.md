@@ -1,3 +1,14 @@
+To generate demo data you can use the playground and the templates in db/seeds/manifest_demo_templaye.
+
+
+>Automatically generate demo data
+To generate daily demo data set the environment variable 'USE_DEMO_DATA' = true.   locally in settings.yml set 'use_demo_data: true'
+
+
+note: A useful command when stopping/starting to test locally is to clear the redis of jobs: 'redis-cli flushall'
+
+
+>PLAYGROUND
 http://localhost:3000/api/playground
 
 To verify test results are generated, in mysql , ‘select count(*) from test_results’  before/after inserting the tests.
