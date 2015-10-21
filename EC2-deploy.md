@@ -42,9 +42,9 @@ ssh back in
 
    22  cd cdx/
 
-   23  sudo make
+   23  make
 
-   24  sudo docker images
+   24  docker images
 
 
    60  sudo chmod -R 777 /usr/local/bin
@@ -52,7 +52,9 @@ ssh back in
    
 
 https://docs.docker.com/compose/install/
-   62  curl -L https://github.com/docker/compose/releases/download/1.4.1/docker-compose -`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+
+   62  
+curl -L https://github.com/docker/compose/releases/download/1.4.1/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
 
    63  chmod +x /usr/local/bin/docker-compose
 
@@ -114,4 +116,3 @@ docker exec -it cdx_db_1 bash
 
 - mysql –-password             #password is root
 use cdp;
-
