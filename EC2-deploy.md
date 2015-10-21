@@ -73,6 +73,7 @@ curl -L https://github.com/docker/compose/releases/download/1.4.1/docker-compose
 Make sure your docker-compose.yml contains this, note "80:80"
 
 to make changes:
+
 >docker-compose stop
 
 -cat docker-compose.yml
@@ -92,15 +93,13 @@ web:
 ELASTICSEARCH_URL=elasticsearch:9200
 
 docker-compose build
+
 docker-compose up -d
 
 sudo docker exec -ti cdx_web_1 /bin/bash
 
 
     2  bundle exec rake db:setup
-rake db:migrate
-
-    
 
 
 <exit> to leave shell
@@ -113,6 +112,6 @@ rake db:migrate
 
 >attach mysql in docker
 docker exec -it cdx_db_1 bash
-
-- mysql –-password             #password is root
+enter:
+mysql –-password             #password is root
 use cdp;
