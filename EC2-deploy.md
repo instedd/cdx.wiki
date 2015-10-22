@@ -1,5 +1,3 @@
-Note: whoever installs this first please clean up the cut/paste of my history commands below [done at 11pm one night!]
-
 First create an EC2 instance, I used micro, amazon AMI 64 bit, 8G ram. The elasticsearch/mysql will all run on this with the rails code.  Docker containers are used for deployment.
 
 >log into server
@@ -58,23 +56,16 @@ curl -L https://github.com/docker/compose/releases/download/1.4.1/docker-compose
 
    63  chmod +x /usr/local/bin/docker-compose
 
-   64  docker-compose 
 
    65  docker-compose up -d
 
 
 
-   70  docker images
-
-   
-
-
-
-Make sure your docker-compose.yml contains this, note "80:80"
-
 to make changes:
 
 >docker-compose stop
+
+-
 
 -cat docker-compose.yml
 web:
@@ -96,9 +87,13 @@ docker-compose build
 
 docker-compose up -d
 
+
+-to connect to rails
+
 sudo docker exec -ti cdx_web_1 /bin/bash
 
 
+for example you can run commands such as
     2  bundle exec rake db:setup
 
 
@@ -115,3 +110,4 @@ docker exec -it cdx_db_1 bash
 enter:
 mysql –-password             #password is root
 use cdp;
+
