@@ -208,5 +208,9 @@ and how many test points per device you want
 
 
 
+Note: to see logs from sidekiq: 
+ 
+docker-compose logs sidekiq
+
 
 
