@@ -7,7 +7,6 @@ ssh -i "anthony-cdx-dev.pem" ec2-user@54.236.83.163
 
 build EC2  SERVER
 
- 1  pwd
 
     2  sudo yum update -y 
 
@@ -18,14 +17,13 @@ build EC2  SERVER
     5  sudo usermod -a -G docker ec2-user
 
 
-    7  sudo docker info
+    7 
 
 #http://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html#install_docker
 exit 
 
 ssh back in   
 
-   12  cd ~
 
    13  mkdir apps
 
