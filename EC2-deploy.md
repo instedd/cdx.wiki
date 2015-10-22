@@ -116,3 +116,8 @@ docker exec -it cdx_db_1 bash
 enter:
 mysql –-password             #password is root
 use cdp;
+
+
+>Note: to see logs from rails: 
+ 
+docker-compose logs web
