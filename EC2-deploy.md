@@ -57,6 +57,12 @@ curl -L https://github.com/docker/compose/releases/download/1.4.1/docker-compose
    63  chmod +x /usr/local/bin/docker-compose
 
 
+Note: I have not tried this command but worth seeing if it works the next time I deploy:
+docker-compose run web rake db:setup
+
+or
+docker-compose run web rake db:migrate
+
    65  docker-compose up -d
 
 
@@ -110,4 +116,3 @@ docker exec -it cdx_db_1 bash
 enter:
 mysql –-password             #password is root
 use cdp;
-
