@@ -124,6 +124,8 @@ use cdp;
  
 docker-compose logs web
 
+docker-compose logs sidekiq
+
 
 >Note: if you make any codes changes on the EC2 then to see these changes:
 
