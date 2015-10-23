@@ -119,3 +119,14 @@ use cdp;
 >Note: to see logs from rails: 
  
 docker-compose logs web
+
+
+>Note: if you make any codes changes on the EC2 then to see these changes:
+
+docker-compose stop
+
+docker-compose build
+
+docker-compose up -d
+
+
