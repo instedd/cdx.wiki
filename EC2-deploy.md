@@ -110,9 +110,13 @@ for example you can run commands such as
 
 
 >attach mysql in docker
+
 docker exec -it cdx_db_1 bash
+
 enter:
+
 mysql –-password             #password is root
+
 use cdp;
 
 
