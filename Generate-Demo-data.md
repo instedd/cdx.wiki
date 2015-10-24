@@ -3,64 +3,58 @@ The feature is to generate daily demo data to serve as an example platform for c
 
  
 There are two ways to inject demo data:
-1.Using the /api/playground url ,
-2.and also having the daily demo data run automatically.
+1. Using the /api/playground url,
+1. and also having the daily demo data run automatically.
 
 
->Setup
+# Setup
 
--enable demo data
-For automated tests you need to add  to the docker-dev.env file:
-USE_DEMO_DATA=true 
+* enable demo data
+For automated tests you need to add  to the `docker-dev.env` file:
+`USE_DEMO_DATA=true`
 
-Note: for testing locally, to the config/settings.yml add:
-use_demo_data=true
+Note: for testing locally, to the `config/settings.yml` add:
+`use_demo_data=true`
 
 
--seed data
+* seed data
 For automated data generation [not needed for the playground but useful if done] it is necessary to generate the user/device/model/manifest’s in the database. This is done by firstly enabling demo data as above.
 this either:
-rake db:setup  [which calls the seeds.rb]
+`rake db:setup`  [which calls the seeds.rb]
 or
-rake db:seed
+`rake db:seed`
 
 
 
-step 1>To generate demo data with the playground
+## step 1: To generate demo data with the playground
 
 Note: this only works on Chrome due to the DATETIME html5 element [we can replace it with a query plugin if needed].
 
+Visit the url [local url is] `http://localhost:3000/api/playground`
 
-Visit the url [local url is] http://localhost:3000/api/playground
+* select a device created by the seed data such as Cepheid,
 
-
--select a device created by the seed data such as Cepheid,
-
--for the data paste in a demo template in seeds/manifests_demo_template, for example for the cepheid device use cepheid template.
+* for the data paste in a demo template in seeds/manifests_demo_template, for example for the cepheid device use cepheid template.
 
 select number of test results to generate:
 
 try setting a date [also if you do not set a start/end date it defaults to start today, and end today +24 hours if no date set]
 
-To verify the results in mysql:  select * from samples order by id desc ;
-it also writes to: select count(*) from samples;
+To verify the results in mysql:  `select * from samples order by id desc;`
+it also writes to: `select count(*) from samples;`
 
+Note: look at the `start_time`, `end_time` fields inside the `test_results` to verify the dates generated.
 
-Note: look at the start_time, end_time fields inside the test_results to verify the dates generated.
-
-
-Note: A useful command when stopping/starting to test locally is to clear the redis of jobs: 'redis-cli flushall'
+Note: A useful command when stopping/starting to test locally is to clear the redis of jobs: `redis-cli flushall`
 
 Note: There is a maximum limit of 10,000 in the code for the number of test results that can be generated.
 
 
+## To generate a single test result then enter:
 
+### centipede device:
 
--To generate a single test result then enter:
-
-centipede device:
-
-
+```
 {
   "event": {
     "result": "MTB DETECTED MEDIUM",
@@ -74,10 +68,11 @@ centipede device:
     "test_type": "0"
   }
 }
-
+```
 
 But to generate multi test results then use this syntax below, the {..} will be replaced with random data if the backend supports it:
 
+```
 {
   "event": {
     "result": "{result}",
@@ -91,13 +86,13 @@ But to generate multi test results then use this syntax below, the {..} will be 
     "test_type": "{test_type}"
   }
 }
+```
 
 
-
->For the Fio device
+### For the Fio device
 
 sample data:
-
+```
 <DiagnosticTests>
   <DiagnosticTest id="12345678901234567890">
     <Patient>
@@ -123,9 +118,10 @@ sample data:
     </Test>
   </DiagnosticTest>
 </DiagnosticTests>
-
+```
 
 use this:
+```
 <DiagnosticTests>
   <DiagnosticTest id="{general_id}">
     <Patient>
@@ -151,11 +147,10 @@ use this:
     </Test>
   </DiagnosticTest>
 </DiagnosticTests>
+```
 
-
-
-----------
 The current supported replace tags are <the goal is to make them as generic as possible to reduce the number of tags>:
+```
 {result}
 {sample_id}
 {general_id}
@@ -170,47 +165,41 @@ The current supported replace tags are <the goal is to make them as generic as p
 {ethnicity}
 {age}
 {decimal}
+```
+
+## To generate demo data automatically each day:
+
+* enable demo data as shown above in step 1.
+
+* for testing locally i normally change the cron time in japp/jobs/daily_demo_data.rb  to run every few minutes.
+
+view the results in `http://localhost:3000/sidekiq/`  , [note the added ‘cron’ tab in the header], and verify test_results count is increased in mysql.
+
+* To test locally, start rails/sidekiq with
+`foreman start`
 
 
-————————————————————————————————————————
->To generate demo data automatically each day:
 
--enable demo data as shown above in step 1.
+# deploy onto EC2
 
--for testing locally i normally change the cron time in japp/jobs/daily_demo_data.rb  to run every few minutes.
+* before ‘make’ change docker-dev.env to enable the demo data.
 
-view the results in http://localhost:3000/sidekiq/  , [note the added ‘cron’ tab in the header], and verify test_results count is increased in mysql.
+* to view the cron job to debug any issues it is useful to change routes.rb [remember to change back once you know it works]:
+mount Sidekiq::Web => `'/sidekiq' if Rails.env == 'development'`
 
--To test locally, start rails/sidekiq with
-foreman start
+* to mount Sidekiq::Web => `'/sidekiq'`
 
+* change: app/jobs/daily_demo_data.rb  to run each hour for testing
 
-
->deploy onto EC2
-
--before ‘make’ change docker-dev.env to enable the demo data.
-
--to view the cron job to debug any issues it is useful to change routes.rb [remember to change back once you know it works]:
-mount Sidekiq::Web => '/sidekiq' if Rails.env == 'development'
-
-to
-mount Sidekiq::Web => '/sidekiq'
-
-change: app/jobs/daily_demo_data.rb  to run each hour for testing
-
-  Sidekiq::Cron::Job.create(name: 'Demo Data - daily 1am', cron: '* */1 * * *', klass: 'DailyDemoData')   #run daily 1am
+  `Sidekiq::Cron::Job.create(name: 'Demo Data - daily 1am', cron: '* */1 * * *', klass: 'DailyDemoData') #run daily 1am`
 
 and how many test points per device you want
-
+```
   def get_repeat_demo_per_device
       1000
   end
-
-
+```
 
 Note: to see logs from sidekiq: 
  
-docker-compose logs sidekiq
-
-
-
+`docker-compose logs sidekiq`
