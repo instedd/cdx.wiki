@@ -2,9 +2,12 @@
 The feature is to generate daily demo data to serve as an example platform for customers.
 
  
-There are two ways to inject demo data:
-1. Using the /api/playground url,
-1. and also having the daily demo data run automatically.
+There are three ways to inject demo data:
+1. Using the /api/playground url
+
+2. and also having the daily demo data run automatically
+
+3. run a rake task:  rake demo:demodata[5]   , to say insert 5 test results for each device template.
 
 
 # Setup
