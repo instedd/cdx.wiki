@@ -4,21 +4,34 @@ The main point to know is that there is an added  LAYER between the code and ela
 
 
 Initially I experimented with the query directly in elastic search,
+
 GET /cdx_development/test/_search
 {
+
   "filter" : {
+
   "range": {
+
         "test.error_code": {
+
             "gte":  "100",
+
             "lte":  "400"
+
         }
     }
   },
+
   "query": {
+
     "filtered": {
+
       "query": {
+
         "term": {
+
           "device.uuid" : "y9LnSAFpyF3l"
+
         }
       }
     }}}
@@ -29,18 +42,31 @@ this may not be needed if your query is similar to existing ones, and just use t
 
 I used the /api/playground to add a sample with an alert:
 I create a cepid device/model and added this sample:
+
 {
+
   "event": {
+
     "result": "MTB DETECTED MEDIUM",
+
     "assay_name": "MTB-RIF Assay G4_noQC1_2",
+
     "sample_ID": "A-1234-5",
+
     "system_user": "JaneDoe",
+
     "device_serial_number": "123456",
+
     "end_time": "2015-04-07T20:08:41-05:00",
+
     "start_time": "2015-04-07T18:31:20-05:00",
+
     "event_id": "76B4AFBA09A143718CED4767ACC4EAE7",
+
     "test_type": "0",
+
    "error_code":"155"
+
   }
 }
 
@@ -54,9 +80,13 @@ in class Api::TestsController < ApiController
 …
 
 put a breakpoint so you can change the filters value passed.
+
     filters = params.merge(body)
+
     p "++++++++++++++++++"+filters.to_s
+
     binding.pry
+
     query = TestResult.query(filters, current_user)
 
 
@@ -68,6 +98,7 @@ rspec  spec/controllers/api/tests_controller_query_spec.rb
 
 STEP 2:
 change the filters  variable to
+
 filters= {"test.error_code" => "155”}
 
 Note: you do not need to define this filter, for a standard field the elastic search code will automatically convert it.
@@ -80,6 +111,7 @@ to see the actual elastic search query generated, put a breakpoint at
  def query(params)
     
     binding.pry
+
     query = elasticsearch_query
 
 
@@ -99,13 +131,21 @@ in cdx_api_fields.ml add:
 
 test:
   - name: test.error_code
+
     filter_parameter_definition:
+
       - include_default: true
+
       - name: test.error_code.min
+
         type: range-integer
+
         boundary: gte
+
       - name: test.error_code.max
+
         type: range-integer
+
         boundary: lte
 
 
@@ -118,6 +158,7 @@ def process_field field_definition, filter_definition, params, conditions
 
 add
       when "range-integer"
+
         conditions.push range: {field_definition.name => ({filter_definition["boundary"] => field_value})}
 
 
