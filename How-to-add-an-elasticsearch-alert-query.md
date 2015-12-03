@@ -2,7 +2,6 @@ The goal was to create a new alert for detecting error codes between a min/max r
 
 The main point to know is that there is an added  LAYER between the code and elastic search in order to hid the lower details of elastic search [at the expense of losing some elastic search  query configuration]. It is difficult initially to understand this layer, this note describes how I asked a new alert query.
 
-
 Initially I experimented with the query directly in elastic search,
 
 GET /cdx_development/test/_search
@@ -37,7 +36,7 @@ GET /cdx_development/test/_search
     }}}
 
 
-this may not be needed if your query is similar to existing ones, and just use the added abstraction layer in the code: https://github.com/instedd/cdx-api-elasticsearch.
+this may not be needed if your query is similar to existing ones, and just use the added abstraction layer in the code: https://github.com/instedd/cdx-api-elasticsearch. An important point is that this gem is no longer maintained due to coupling, the code is not directly in the project under deps/cdx-api-elasticsearch/  and there is no need to add changes to this gem rather change the code directly in deps/cdx-api-elasticsearch/.
 
 
 I used the /api/playground to add a sample with an alert:
@@ -186,4 +185,9 @@ this generates this elastic search query
      {:match=>{"test.institution.uuid"=>"3ad6e748-9d4a-2c70-d5cf-1e937649a2d7"}}]}}
 
 
+STEP 8:
+Did a rspec  for it
+spec/controllers/api/tests_controller_query_spec.rb
+
+it "filters by error code" do
 
