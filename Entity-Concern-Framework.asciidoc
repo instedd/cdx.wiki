@@ -1,0 +1,43 @@
+## CDX-Entity Concern.
+
+In order to keep the system flexible enough without adding a heavy amount of work for it, a custom fields framework was created. Its core functionality is to be able to create multiple fields in the database without the need to physically create those fields in the DB, but still save them with their corresponding values as a JSON in a no-sql fashion.
+There are two main files for using the framework.
+Entity.rb: it takes care of saving the value of a given new attribute in the core_fields column in the database.
+Fields.yml: lists the fields of given a model that uses the entity concern. It also manages different options for those fields like pii, searchable, field types, etc.
+
+
+### Steps for adding new fields:
+. Include the entity concern to the model you want to create. Chances are that if you want to modify an existing model, the concern was 
+already included.
+
+image::https://user-images.githubusercontent.com/23437283/131665908-6fb4fd33-8a8c-424b-8e5d-d26317fa3d3c.png[include_entity]
+
+. Add the new attribute to the model you want to modify with the “attribute_field” accessor.
+
+image::https://user-images.githubusercontent.com/23437283/131666026-d3bdadfa-ded7-4446-99b3-5650b78c3542.png[sdfgsghdhjfhg]
+
+. Add the same fields used in step two in Fields.yml
+
+image::https://user-images.githubusercontent.com/23437283/131666022-a9ea8370-676b-4060-959b-b8f8d8be1fd8.png[sdfgsdfgsfdg]
+
+
+Treat those attributes as any other active record field. You can add validations, override field names, etc. Note, as shown in the screenshots, that if the added field is not a string you will have to specify its type.
+ For enum types, you should describe the possible options in fields.yml. For access those options to make validations:
+
+image::https://user-images.githubusercontent.com/23437283/131666016-19074f0a-b239-4a60-8890-bc3c828bdefd.png[sdfgsfdg]
+
+
+When using the option “copy: true”, as it is used for “isolate_name” in Batch.rb. The attribute must have its own column in the corresponding (in this case, batches) table. Meaning that the field should be created in the migration.sa
+
+image::https://user-images.githubusercontent.com/23437283/131666028-d87497a2-1b10-4b81-9418-87bfa796873f.png[dhjfghkjtyuty]
+
+
+This option copies the value for that attribute in the table column and also in the JSON saved in core_fields
+
+image::https://user-images.githubusercontent.com/23437283/131666047-2d131fd1-7836-41ba-a414-6743dc20cb4c.png[sdfgdfhjfjfhg]
+
+
+This is useful when you have to perform actions over that column’s values, such as filtering in an index view, for example.
+
+
+
